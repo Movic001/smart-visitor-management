@@ -28,8 +28,10 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
 COPY --from=frontend /app/frontend/dist/ /var/www/html/public/
 RUN php artisan storage:link
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
+COPY docker/start-container.sh /usr/local/bin/start-container
+RUN chmod +x /usr/local/bin/start-container
 
 ENV PORT=10000
 EXPOSE 10000
 
-CMD ["apache2-foreground"]
+CMD ["/usr/local/bin/start-container"]
