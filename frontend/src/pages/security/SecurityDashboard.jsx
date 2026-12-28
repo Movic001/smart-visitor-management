@@ -11,6 +11,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import { API_BASE_URL } from '../../services/api'
 import '../../styles/security-dashboard.css'
 
 // Return the correct icon for each visit status.
@@ -97,7 +98,7 @@ export default function SecurityDashboard() {
 
         // Load the currently authenticated user.
         const userResponse = await fetch(
-          'http://localhost:8000/api/user',
+          `${API_BASE_URL}/user`,
           {
             credentials: 'include',
             headers: {
@@ -127,7 +128,7 @@ export default function SecurityDashboard() {
         // Load the Security dashboard data.
         const dashboardResponse =
           await fetch(
-            'http://localhost:8000/api/security/dashboard',
+            `${API_BASE_URL}/security/dashboard`,
             {
               credentials: 'include',
               headers: {
