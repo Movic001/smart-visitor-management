@@ -10,7 +10,7 @@ RUN npm run build
 FROM php:8.3-apache
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libicu-dev libpq-dev libzip-dev \
+    && apt-get install -y --no-install-recommends libicu-dev libonig-dev libpq-dev libzip-dev \
     && docker-php-ext-install intl mbstring opcache pdo_pgsql zip \
     && a2enmod rewrite \
     && sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
