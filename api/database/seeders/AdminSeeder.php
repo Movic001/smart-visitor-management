@@ -27,6 +27,13 @@ class AdminSeeder extends Seeder
             'guard_name' => 'web',
         ]);
 
+        foreach (['Staff', 'Security'] as $roleName) {
+            Role::firstOrCreate([
+                'name' => $roleName,
+                'guard_name' => 'web',
+            ]);
+        }
+
         $admin = User::firstOrCreate(
             [
                 'email' => $email ?: 'admin@smartvisitor.com',
