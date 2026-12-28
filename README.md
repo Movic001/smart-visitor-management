@@ -22,6 +22,13 @@ The frontend is served by Laravel and uses relative API paths. Locally, run
 Laravel at `http://127.0.0.1:8000` and the frontend with `npm run dev` from
 `frontend/`; Vite proxies API and Sanctum requests to Laravel.
 
+## Local Neon connection
+
+The Neon CLI writes branch credentials to the ignored `api/.env` file.
+`neon env pull` refreshes those values; Laravel uses `DATABASE_URL` when
+`DB_URL` is not set. For Render, set the pooled Neon URL as the service's
+`DB_URL` environment variable instead.
+
 Free services may sleep when idle and have provider-specific resource and
 retention limits. Visitor uploads are stored on the web service's local
 filesystem and can be lost when the free instance restarts or is redeployed;
