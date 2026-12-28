@@ -11,6 +11,7 @@ import {
   Plus,
   UserCheck,
 } from 'lucide-react'
+import { API_BASE_URL } from '../../services/api'
 import '../../styles/new-visit.css'
 
 export default function NewVisit() {
@@ -62,7 +63,7 @@ export default function NewVisit() {
     const loadDepartments = async () => {
       try {
         const response = await fetch(
-          'http://localhost:8000/api/staff/departments',
+          `${API_BASE_URL}/staff/departments`,
           {
             credentials: 'include',
             headers: {
@@ -98,7 +99,7 @@ export default function NewVisit() {
     const loadVisitor = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8000/api/staff/visitors/${visitorId}`,
+          `${API_BASE_URL}/staff/visitors/${visitorId}`,
           {
             credentials: 'include',
             headers: {
@@ -242,7 +243,7 @@ export default function NewVisit() {
 
     try {
       const response = await fetch(
-        `http://localhost:8000/api/staff/visitors?search=${encodeURIComponent(searchValue)}`,
+        `${API_BASE_URL}/staff/visitors?search=${encodeURIComponent(searchValue)}`,
         {
           credentials: 'include',
           headers: {
@@ -343,7 +344,7 @@ export default function NewVisit() {
     if (!selectedVisitor) {
       try {
         const response = await fetch(
-          `http://localhost:8000/api/staff/visitors?search=${encodeURIComponent(
+          `${API_BASE_URL}/staff/visitors?search=${encodeURIComponent(
             visitor.phone.trim(),
           )}`,
           {
@@ -521,7 +522,7 @@ export default function NewVisit() {
       formData.append('visit_time', visitData.visit_time)
 
       const response = await fetch(
-        'http://localhost:8000/api/staff/visits',
+        `${API_BASE_URL}/staff/visits`,
         {
           method: 'POST',
           credentials: 'include',

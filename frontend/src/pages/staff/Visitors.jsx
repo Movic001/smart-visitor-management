@@ -18,6 +18,7 @@ import {
   RotateCcw,
 } from 'lucide-react'
 
+import { API_BASE_URL } from '../../services/api'
 import '../../styles/visitors.css'
 
 // Get the date of the most recent visit.
@@ -48,7 +49,7 @@ export default function Visitors() {
     const loadVisitors = async () => {
       try {
         const response = await fetch(
-          'http://localhost:8000/api/staff/visitors',
+          `${API_BASE_URL}/staff/visitors`,
           {
             credentials: 'include',
             headers: {

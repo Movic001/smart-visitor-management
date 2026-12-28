@@ -1,0 +1,8 @@
+.git
+**/.env
+**/node_modules
+**/vendor
+**/dist
+api/storage/logs/*.log
+api/database/database.sqlite
+api/cookies.txt

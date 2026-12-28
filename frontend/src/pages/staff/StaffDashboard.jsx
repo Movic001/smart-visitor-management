@@ -12,6 +12,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import { API_BASE_URL } from '../../services/api'
 import '../../styles/staff-dashboard.css'
 
 // Return the correct icon for each visit status.
@@ -148,7 +149,7 @@ export default function StaffDashboard() {
 
         // Load the currently authenticated user.
         const userResponse = await fetch(
-          'http://localhost:8000/api/user',
+          `${API_BASE_URL}/user`,
           {
             credentials: 'include',
             headers: {
@@ -178,7 +179,7 @@ export default function StaffDashboard() {
         // Load the Staff dashboard data.
         const dashboardResponse =
           await fetch(
-            'http://localhost:8000/api/staff/dashboard',
+            `${API_BASE_URL}/staff/dashboard`,
             {
               credentials: 'include',
               headers: {

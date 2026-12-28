@@ -20,9 +20,8 @@ import {
     AlertCircle,
 } from 'lucide-react'
 
+import { API_BASE_URL } from '../../services/api'
 import '../../styles/visitors.css'
-
-const API_BASE_URL = 'http://localhost:8000/api'
 
 function formatDate(date) {
     if (!date) {
@@ -265,7 +264,7 @@ export default function SecurityVisitors() {
             setError('')
 
             const response = await fetch(
-                `http://localhost:8000/api/security/visitors`,
+                `${API_BASE_URL}/security/visitors`,
                 {
                     credentials: 'include',
                     headers: {
@@ -1447,7 +1446,7 @@ export default function SecurityVisitors() {
                                     key={visit.id}
                                     className="visit-history-item"
                                     onClick={() =>
-                                        handleSelectVisitor(
+                                        openVisitorModal(
                                             selectedVisitor,
                                             visit
                                         )

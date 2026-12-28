@@ -19,6 +19,7 @@ import {
   ChevronDown,
 } from 'lucide-react'
 
+import { API_BASE_URL } from '../../services/api'
 import '../../styles/visit-history.css'
 
 const statusOptions = [
@@ -228,7 +229,7 @@ export default function VisitHistory() {
         setError('')
 
         const response = await fetch(
-          'http://localhost:8000/api/staff/visits',
+          `${API_BASE_URL}/staff/visits`,
           {
             credentials: 'include',
             headers: {

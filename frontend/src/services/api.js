@@ -1,8 +1,11 @@
 import axios from 'axios'
 
-// Base Laravel API URL.
+const apiOrigin = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '')
+
+export const API_BASE_URL = `${apiOrigin || ''}/api`
+
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: apiOrigin || '/',
   withCredentials: true, // Send Laravel's session cookies with requests.
   headers: {
     Accept: 'application/json',

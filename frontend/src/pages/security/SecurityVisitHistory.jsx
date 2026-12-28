@@ -16,9 +16,8 @@ import {
     X,
 } from 'lucide-react'
 
+import { API_BASE_URL } from '../../services/api'
 import '../../styles/visitors.css'
-
-const API_BASE_URL = 'http://localhost:8000/api'
 
 function formatDate(date) {
     if (!date) {
