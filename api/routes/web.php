@@ -15,5 +15,5 @@ require __DIR__.'/auth.php';
 if (is_file(public_path('index.html'))) {
     Route::get('/{path}', function () {
         return response()->file(public_path('index.html'));
-    })->where('path', '(?!admin(?:/|$)).*');
+    })->where('path', '(?!management(?:/|$)).*');
 }
